@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Android / Gradle (Compose)
+*.iml
+.gradle/
+local.properties
+.idea/
+build/
+captures/
+.cxx/
+
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# React Native / Expo
+node_modules/
+.expo/
+dist/
+npm-debug.*
+jso-debug.*
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env*.local
