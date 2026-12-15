@@ -16,6 +16,7 @@
 *.apk
 *.aab
 .gradle/
+.kotlin/
 build/
 local.properties
 

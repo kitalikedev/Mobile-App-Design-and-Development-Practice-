@@ -19,6 +19,7 @@ Repository lưu trữ các bài thực hành (Labs) và bài tập hàng tuần 
 | Tuần / Lab | Chủ đề | Công nghệ chính | Thư mục | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- |
 | **Lab 02** | Hello World across Mobile Frameworks (Counter App) | Jetpack Compose (Kotlin), Flutter (Dart), React Native (Expo) | [`Lab02/`](./Lab02/README.md) | Hoàn thành |
+| **Lab 03** | Smart Calculator: UI, Lists, State & Navigation | Jetpack Compose (Kotlin), Material 3, Navigation Compose | [`Lab 03/`](./Lab%2003/README.md) | Hoàn thành |
 
 ## Cấu trúc Repository
 
@@ -29,5 +30,9 @@ Mobile-App-Design-and-Development-Practice-/
 │   ├── flutter_counter/    # Flutter (Dart)
 │   ├── rn-expo-counter/    # React Native Expo (JavaScript)
 │   └── README.md           # Chi tiết setup, lỗi gặp phải & bảng so sánh
+├── Lab 03/                 # Lab 3.2: Smart Calculator (Jetpack Compose)
+│   ├── SmartCalculator/    # Android Studio Kotlin + Compose project
+│   ├── screenshots/        # Ảnh 3 màn hình Light/Dark & video demo
+│   └── README.md           # Hướng dẫn chạy, cấu trúc & kiểm thử Lab 03
 └── README.md               # Tài liệu tổng quan môn học
 ```
