@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -29,14 +31,40 @@ class CounterScreen extends StatefulWidget {
 }
 
 class _CounterScreenState extends State<CounterScreen> {
-  final String studentName = 'Đàm Huỳnh Hoài Nam'; // Thay họ tên thật
-  final String studentId = '24090022';     // Thay MSSV thật
+  final String studentName = 'Đàm Huỳnh Hoài Nam';
+  final String studentId = '24090022';
 
   int _counter = 0;
+  Timer? _repeatTimer;
 
   void _increment() => setState(() => _counter++);
-  void _decrement() => setState(() => _counter--);
+  void _decrement() {
+    if (_counter > 0) {
+      setState(() => _counter--);
+    } else {
+      _stopRepeat();
+    }
+  }
+
   void _reset() => setState(() => _counter = 0);
+
+  void _startRepeat(VoidCallback action) {
+    _stopRepeat();
+    _repeatTimer = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      action();
+    });
+  }
+
+  void _stopRepeat() {
+    _repeatTimer?.cancel();
+    _repeatTimer = null;
+  }
+
+  @override
+  void dispose() {
+    _stopRepeat();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,9 +99,14 @@ class _CounterScreenState extends State<CounterScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  FilledButton.tonal(
-                    onPressed: _decrement,
-                    child: const Text('−', style: TextStyle(fontSize: 22)),
+                  GestureDetector(
+                    onLongPressStart: _counter > 0 ? (_) => _startRepeat(_decrement) : null,
+                    onLongPressEnd: (_) => _stopRepeat(),
+                    onLongPressCancel: _stopRepeat,
+                    child: FilledButton.tonal(
+                      onPressed: _counter > 0 ? _decrement : null,
+                      child: const Text('−', style: TextStyle(fontSize: 22)),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   OutlinedButton(
@@ -81,9 +114,14 @@ class _CounterScreenState extends State<CounterScreen> {
                     child: const Text('Reset'),
                   ),
                   const SizedBox(width: 12),
-                  FilledButton(
-                    onPressed: _increment,
-                    child: const Text('+', style: TextStyle(fontSize: 22)),
+                  GestureDetector(
+                    onLongPressStart: (_) => _startRepeat(_increment),
+                    onLongPressEnd: (_) => _stopRepeat(),
+                    onLongPressCancel: _stopRepeat,
+                    child: FilledButton(
+                      onPressed: _increment,
+                      child: const Text('+', style: TextStyle(fontSize: 22)),
+                    ),
                   ),
                 ],
               ),

@@ -12,7 +12,8 @@ Lab02/
 ├── compose-counter/    # Task 1: Jetpack Compose (Kotlin)
 ├── flutter_counter/    # Task 2: Flutter (Dart)
 ├── rn-expo-counter/    # Task 3: React Native with Expo (JavaScript)
-└── README.md           # Environment setup, issues & framework comparison
+├── screenshots/        # App screenshots & screen recording demo
+└── README.md           # Environment setup, issues, comparison & verification
 ```
 
 ## 1. Environment Setup
@@ -27,9 +28,9 @@ All three projects share a single **Android SDK** (`~/Library/Android/sdk`) and 
   - Configured `ANDROID_HOME` and SDK tool paths in `~/.zshrc`, accepted Android licenses (`flutter doctor --android-licenses`), and installed the Flutter/Dart extension in Antigravity IDE.
   - Verified with `flutter --version`, `flutter doctor -v`, and `flutter devices`.
 - **React Native with Expo (Task 3)**
-  - Installed Node.js LTS (`v22.24.0`) and npm (`10.9.9`) via Homebrew: `brew install node@22`.
+  - Installed Node.js (`v26.15.0` / LTS `v22.24.0`) and npm via Homebrew.
   - Created a local blank Expo project (`npx create-expo-app@latest rn-expo-counter --template blank`).
-  - Verified with `npx expo-doctor` (20/20 checks passed) and ran on the Android emulator via **Expo Go** (`npx expo start`).
+  - Verified with `npx expo-doctor` (20/20 checks passed) and ran on the Android emulator via **Expo Go** (`npx expo start --android`).
 
 ## 2. Problems Encountered & Solutions
 
@@ -72,3 +73,30 @@ All three projects share a single **Android SDK** (`~/Library/Android/sdk`) and 
   - Hit a Gradle distribution timeout (`SocketTimeoutException`) and missing terminal `JAVA_HOME` in Compose, fixed by pointing `JAVA_HOME` to Android Studio's bundled JBR and re-syncing.
 - **Which framework would you choose for your final project? Why?**
   - **Flutter** (or **Jetpack Compose** for Android-only): Flutter delivers near-native performance from a single codebase, reliable Hot Reload, and a rich built-in Material 3 widget library without relying on external UI packages. If the project only targets Android, **Jetpack Compose** is ideal for direct access to native Android APIs with clean Kotlin syntax.
+
+## 5. Bonus Features Implemented
+
+- **Prevent Negative Counter:** The `−` button is disabled when the counter reaches `0` and guarded in state update logic across all three frameworks.
+- **Long-Press Fast Increment / Decrement:** Holding `+` or `−` continuously updates the counter every 100 ms:
+  - **Jetpack Compose:** `MutableInteractionSource` + `collectIsPressedAsState()` + `LaunchedEffect` coroutine loop.
+  - **Flutter:** `GestureDetector` (`onLongPressStart` / `onLongPressEnd`) + `Timer.periodic`.
+  - **React Native (Expo):** `TouchableOpacity` (`onLongPress` / `onPressOut`) + `setInterval`.
+- **Debug APK Builds:** Verified `assembleDebug` builds for both Jetpack Compose (`app-debug.apk`) and Flutter (`flutter_counter/build/app/outputs/flutter-apk/app-debug.apk`).
+
+## 6. Environment Verification & Screenshots
+
+- **Flutter Doctor (`flutter doctor -v`):**
+  ```text
+  [✓] Flutter (Channel stable, 3.50.1, on macOS 27.2.1 26B131 darwin-arm64, locale vi-US)
+  [✓] Android toolchain - develop for Android devices (Android SDK version 36.0.0)
+  [✓] Chrome - develop for the web
+  [✓] Connected device (3 available): emulator-5554 (Android 17 API 37), macOS, Chrome
+  [✓] Network resources
+  ```
+- **Expo Doctor (`npx expo-doctor`):** `20/20 checks passed. No issues detected!`
+- **Jetpack Compose (`./gradlew installDebug`):** `BUILD SUCCESSFUL`, installed & launched on `Medium_Phone_API_37.0(AVD) - 17`.
+- **Screen Recording Demo:** [lab02-demo.mp4](screenshots/lab02-demo.mp4) (2.7 MB — demonstrates all 3 apps, tap, reset, non-negative guard, and long-press repeat).
+
+| Jetpack Compose | Flutter | React Native (Expo) |
+| :---: | :---: | :---: |
+| ![Jetpack Compose](screenshots/compose-counter.png) | ![Flutter](screenshots/flutter_counter.png) | ![React Native Expo](screenshots/rn-expo-counter.png) |

@@ -1,8 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 export default function App() {
   const [count, setCount] = useState(0);
+  const timerRef = useRef(null);
+
+  const stopRepeat = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  useEffect(() => stopRepeat, []);
+
+  const startIncrement = () => {
+    stopRepeat();
+    timerRef.current = setInterval(() => {
+      setCount((prev) => prev + 1);
+    }, 100);
+  };
+
+  const startDecrement = () => {
+    stopRepeat();
+    timerRef.current = setInterval(() => {
+      setCount((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 100);
+  };
 
   return (
     <View style={styles.container}>
@@ -15,8 +39,16 @@ export default function App() {
 
       <View style={styles.buttonRow}>
         <TouchableOpacity
-          style={[styles.button, styles.secondaryButton]}
-          onPress={() => setCount(count - 1)}
+          style={[
+            styles.button,
+            styles.secondaryButton,
+            count === 0 && styles.disabledButton,
+          ]}
+          disabled={count === 0}
+          onPress={() => setCount((prev) => (prev > 0 ? prev - 1 : 0))}
+          onLongPress={startDecrement}
+          onPressOut={stopRepeat}
+          delayLongPress={350}
         >
           <Text style={styles.secondaryText}>−</Text>
         </TouchableOpacity>
@@ -30,7 +62,10 @@ export default function App() {
 
         <TouchableOpacity
           style={[styles.button, styles.primaryButton]}
-          onPress={() => setCount(count + 1)}
+          onPress={() => setCount((prev) => prev + 1)}
+          onLongPress={startIncrement}
+          onPressOut={stopRepeat}
+          delayLongPress={350}
         >
           <Text style={styles.primaryText}>+</Text>
         </TouchableOpacity>
@@ -95,6 +130,9 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     backgroundColor: '#DBEAFE',
+  },
+  disabledButton: {
+    opacity: 0.45,
   },
   secondaryText: {
     color: '#1D4ED8',

@@ -3,6 +3,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -12,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,6 +36,30 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CounterScreen() {
     var count by remember { mutableStateOf(0) }
+    val decInteraction = remember { MutableInteractionSource() }
+    val incInteraction = remember { MutableInteractionSource() }
+    val isDecPressed by decInteraction.collectIsPressedAsState()
+    val isIncPressed by incInteraction.collectIsPressedAsState()
+
+    LaunchedEffect(isDecPressed) {
+        if (isDecPressed) {
+            delay(400)
+            while (true) {
+                if (count > 0) count--
+                delay(100)
+            }
+        }
+    }
+
+    LaunchedEffect(isIncPressed) {
+        if (isIncPressed) {
+            delay(400)
+            while (true) {
+                count++
+                delay(100)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -63,13 +90,20 @@ fun CounterScreen() {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            FilledTonalButton(onClick = { count-- }) {
+            FilledTonalButton(
+                onClick = { if (count > 0) count-- },
+                enabled = count > 0,
+                interactionSource = decInteraction
+            ) {
                 Text("−", fontSize = 20.sp)
             }
             OutlinedButton(onClick = { count = 0 }) {
                 Text("Reset")
             }
-            Button(onClick = { count++ }) {
+            Button(
+                onClick = { count++ },
+                interactionSource = incInteraction
+            ) {
                 Text("+", fontSize = 20.sp)
             }
         }
